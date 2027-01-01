@@ -5,35 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crousty One avis</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c1410">
+<meta name="theme-color" content="#1E1319">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E2560B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC1%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
-  --orange:#E2560B; --orange-soft:#FDF0E6; --orange-deep:#B6440A;
-  --ink:#241A13; --ink-2:#6B5B50; --line:#E7DED6;
-  --panel:#FFFFFF; --shell:#F6F1EC; --thread:#FBF7F3;
-  --out:#FCE9D8; --in:#FFFFFF; --danger:#B3261E;
+  /* charte Crousty One 2026 : orange ED7E04, magenta C1067F, ambre F49D08, pêche F7BF9E */
+  --orange:#ED7E04; --magenta:#C1067F; --amber:#F49D08; --peach:#F7BF9E;
+  --accent:#C1067F; --accent-deep:#9A0565;
+  --orange-soft:#FDF1E4;
+  --ink:#2B1A22; --ink-2:#7A6169; --line:#EEE1D9;
+  --panel:#FFFFFF; --shell:#FAF2EE; --thread:#FDF8F5;
+  --out:#FBE4D2; --in:#FFFFFF; --danger:#B3261E;
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --display:"Outfit",var(--sans);
   --r:14px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --orange:#FF7A33; --orange-soft:#2C1B10; --orange-deep:#FF9152;
-    --ink:#F4EDE7; --ink-2:#AD9B8D; --line:#3A2C23;
-    --panel:#1C1410; --shell:#140E0A; --thread:#191110;
-    --out:#3A2415; --in:#241A14; --danger:#FF8A80;
+    --orange:#FFA13D; --magenta:#FF62B0; --amber:#FFBE4A; --peach:#F7BF9E;
+    --accent:#FF62B0; --accent-deep:#FF85C2;
+    --orange-soft:#2E1A12;
+    --ink:#F6EBF1; --ink-2:#B49CA7; --line:#3E2B34;
+    --panel:#1E1319; --shell:#150C11; --thread:#1A1016;
+    --out:#3A1B2C; --in:#261A20; --danger:#FF8A80;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --orange:#FF7A33; --orange-soft:#2C1B10; --orange-deep:#FF9152;
-  --ink:#F4EDE7; --ink-2:#AD9B8D; --line:#3A2C23;
-  --panel:#1C1410; --shell:#140E0A; --thread:#191110;
-  --out:#3A2415; --in:#241A14; --danger:#FF8A80;
+  --orange:#FFA13D; --magenta:#FF62B0; --amber:#FFBE4A; --peach:#F7BF9E;
+  --accent:#FF62B0; --accent-deep:#FF85C2;
+  --orange-soft:#2E1A12;
+  --ink:#F6EBF1; --ink-2:#B49CA7; --line:#3E2B34;
+  --panel:#1E1319; --shell:#150C11; --thread:#1A1016;
+  --out:#3A1B2C; --in:#261A20; --danger:#FF8A80;
   color-scheme:dark;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -42,19 +50,21 @@ html,body{height:100%;margin:0}
 body{font-family:var(--sans);color:var(--ink);background:var(--shell);-webkit-font-smoothing:antialiased;font-size:15px}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .app{height:100%;display:flex;max-width:1500px;margin:0 auto;background:var(--panel);position:relative}
 @media (min-width:1180px){
   body{padding:22px 20px}
   .app{border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(36,26,19,.10)}
 }
 
-.mark{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{display:flex;align-items:center;gap:12px;min-width:0}
 .badge{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
   background:var(--orange);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em}
 .badge.ia{background:var(--ink);color:var(--panel)}
+.logo{width:44px;height:44px;flex:none;display:block}
+.logo-xl{width:96px;height:96px;display:block;margin:0 auto 18px}
 .wordmark{font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.11em;text-transform:uppercase;line-height:1.1}
-.tagline{font-size:12px;color:var(--ink-2);margin-top:2px}
+.tagline{font-size:12px;color:var(--ink-2);margin-top:3px}
 
 .side{width:336px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
 .side-head{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
@@ -65,7 +75,7 @@ button{cursor:pointer}
 .thread-btn .p{display:block;font-size:13px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thread-btn .meta{min-width:0;flex:1}
 .side-foot{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.5}
-.linkish{border:0;background:none;padding:0;color:var(--orange);font-weight:600;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}
+.linkish{border:0;background:none;padding:0;color:var(--accent);font-weight:600;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}
 
 .main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--thread)}
 .main-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -96,14 +106,14 @@ button{cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px max(16px,7%) 12px}
 .chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
   padding:8px 14px;font-size:13.5px;font-weight:500}
-.chips button:hover{border-color:var(--orange);color:var(--orange)}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
 
 .composer{background:var(--panel);border-top:1px solid var(--line);
   padding:12px max(12px,3%) calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end}
 .composer textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;
   font-size:15px;max-height:130px;min-height:46px;outline:none;background:var(--thread)}
-.composer textarea:focus{border-color:var(--orange)}
-.send{width:46px;height:46px;border-radius:13px;border:0;background:var(--orange);display:grid;place-items:center;flex:none}
+.composer textarea:focus{border-color:var(--accent)}
+.send{width:46px;height:46px;border-radius:13px;border:0;background:var(--accent);display:grid;place-items:center;flex:none}
 .send:disabled{background:var(--line);cursor:not-allowed}
 .send svg{width:19px;height:19px;fill:#fff}
 .send:disabled svg{fill:var(--ink-2)}
@@ -113,13 +123,14 @@ button{cursor:pointer}
 .card{width:min(390px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 30px 30px;
   box-shadow:0 18px 50px rgba(36,26,19,.12)}
 .card .badge{width:52px;height:52px;border-radius:16px;font-size:19px;margin:0 auto 18px}
-.card h1{font-family:var(--display);font-size:21px;font-weight:700;margin:0 0 6px;text-align:center;letter-spacing:-.01em}
+.card h1{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 8px;text-align:center;
+  text-transform:uppercase;letter-spacing:.07em}
 .card .sub{font-size:13.5px;color:var(--ink-2);text-align:center;margin:0 0 22px;line-height:1.5}
 .card input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;background:var(--thread);outline:none}
-.card input:focus{border-color:var(--orange)}
-.card .go{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--orange);color:#fff;
+.card input:focus{border-color:var(--accent)}
+.card .go{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--accent);color:#fff;
   padding:13px;font-size:15px;font-weight:600;font-family:var(--display)}
-.card .go:hover{background:var(--orange-deep)}
+.card .go:hover{background:var(--accent-deep)}
 .bad{color:var(--danger);font-size:13px;text-align:center;margin-top:12px;min-height:18px;line-height:1.4}
 .fine{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2);text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -140,8 +151,8 @@ button{cursor:pointer}
 
 <div class="gate" id="gate">
   <form class="card" id="gate-form" autocomplete="off">
-    <div class="badge" aria-hidden="true">C1</div>
-    <h1>Avis Google Crousty One</h1>
+    <img class="logo-xl" src="logo.svg" alt="Crousty One">
+    <h1>Assistant avis Google</h1>
     <p class="sub">Outil interne du réseau. Entre le code d'accès qui t'a été transmis.</p>
     <label class="sr" for="code">Code d'accès</label>
     <input id="code" type="password" placeholder="Code d'accès" autocomplete="off" required>
@@ -155,7 +166,7 @@ button{cursor:pointer}
   <aside class="side">
     <div class="side-head">
       <div class="mark">
-        <div class="badge" aria-hidden="true">C1</div>
+        <img class="logo" src="logo.svg" alt="Crousty One">
         <div>
           <div class="wordmark">Crousty One</div>
           <div class="tagline">Avis Google du réseau</div>
