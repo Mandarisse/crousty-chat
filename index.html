@@ -91,9 +91,8 @@ button{cursor:pointer}
   background:var(--card);border:1px solid var(--line)}
 .src-ico svg{width:17px;height:17px;fill:var(--accent)}
 .src-ico img{width:22px;height:22px;display:block}
-.src-ico.tile{font-family:var(--display);font-weight:700;font-size:12.5px;color:#fff;border:0;letter-spacing:.02em}
-.src-ico.tile.ue{background:#06C167}
-.src-ico.tile.dl{background:#00CCBC}
+.src-ico.logo{padding:0;border:0;overflow:hidden;background:none}
+.src-ico.logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .topbar{display:none;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--line);
   background:var(--card);position:sticky;top:0;z-index:4}
 .tb-logo{width:26px;height:26px;flex:none}
@@ -104,7 +103,9 @@ button{cursor:pointer}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{width:18px;height:18px;fill:var(--ink-3);flex:none;transition:transform .18s}
 .src[aria-expanded="false"] .chev{transform:rotate(-90deg)}
-.src.soon{opacity:.6;cursor:default}
+.src.soon{cursor:default}
+.src.soon .src-txt,.src.soon .soon-pill{opacity:.62}
+.src.soon .src-ico{opacity:.9}
 .src.soon .src-ico svg{fill:var(--ink-3)}
 .soon-pill{flex:none;background:var(--pill);color:var(--pill-ink);font-size:10.5px;font-weight:700;
   border-radius:999px;padding:4px 8px;letter-spacing:.02em}
@@ -294,12 +295,12 @@ button{cursor:pointer}
 
       <div class="group"><h2>Sources à venir</h2></div>
       <button class="src soon" type="button" disabled>
-        <span class="src-ico tile ue" aria-hidden="true">UE</span>
+        <span class="src-ico logo"><img src="logo-ubereats.png" alt=""></span>
         <span class="src-txt"><span class="src-n">Uber Eats</span><span class="src-c">avis de livraison</span></span>
         <span class="soon-pill">Bientôt</span>
       </button>
       <button class="src soon" type="button" disabled>
-        <span class="src-ico tile dl" aria-hidden="true">D</span>
+        <span class="src-ico logo"><img src="logo-deliveroo.png" alt=""></span>
         <span class="src-txt"><span class="src-n">Deliveroo</span><span class="src-c">avis de livraison</span></span>
         <span class="soon-pill">Bientôt</span>
       </button>
