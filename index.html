@@ -401,8 +401,21 @@ const feed = $("feed"), input = $("input"), send = $("send"), shell = $("shell")
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+const TEX = {"\\le":"\u2264","\\leq":"\u2264","\\ge":"\u2265","\\geq":"\u2265","\\lt":"<","\\gt":">",
+  "\\times":"\u00d7","\\cdot":"\u00b7","\\pm":"\u00b1","\\to":"\u2192","\\rightarrow":"\u2192",
+  "\\%":"%","\\$":"$","\\star":"\u2605","\\approx":"\u2248","\\neq":"\u2260","\\infty":"\u221e"};
+function detex(t){
+  // sort les formules LaTeX que le modele glisse parfois dans sa reponse
+  t = String(t)
+    .replace(/\$\$([\s\S]*?)\$\$/g, "$1")
+    .replace(/\\\(([\s\S]*?)\\\)/g, "$1")
+    .replace(/\\\[([\s\S]*?)\\\]/g, "$1")
+    .replace(/\$([^$\n]{1,80}?)\$/g, "$1");
+  for(const k in TEX) t = t.split(k).join(TEX[k]);
+  return t.replace(/\\text\{([^}]*)\}/g, "$1").replace(/\\[a-zA-Z]+/g, "").replace(/[ \t]{2,}/g, " ");
+}
 function md(text){
-  const lines = esc(text).split(/\r?\n/);
+  const lines = esc(detex(text)).split(/\r?\n/);
   let html = "", list = null;
   const close = () => { if(list){ html += "</" + list + ">"; list = null; } };
   const inline = s => s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
