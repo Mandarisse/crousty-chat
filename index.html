@@ -39,14 +39,17 @@
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:var(--sans);color:var(--ink);background:var(--shell);-webkit-font-smoothing:antialiased;font-size:15px}
+html,body{height:100%;margin:0;overflow-x:hidden;overscroll-behavior-y:none}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--shell);-webkit-font-smoothing:antialiased;
+  font-size:15px;max-width:100vw}
+img,svg{max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.shell{height:100%;display:flex;gap:14px;padding:14px;background:var(--shell)}
+.shell{height:100dvh;min-height:100%;display:flex;gap:14px;padding:14px;background:var(--shell);max-width:100%}
 @media (max-width:980px){.shell{padding:0;gap:0}}
 
 /* ---------------- rail ---------------- */
@@ -87,6 +90,14 @@ button{cursor:pointer}
 .src-ico{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;
   background:var(--card);border:1px solid var(--line)}
 .src-ico svg{width:17px;height:17px;fill:var(--accent)}
+.src-ico img{width:22px;height:22px;display:block}
+.src-ico.tile{font-family:var(--display);font-weight:700;font-size:12.5px;color:#fff;border:0;letter-spacing:.02em}
+.src-ico.tile.ue{background:#06C167}
+.src-ico.tile.dl{background:#00CCBC}
+.topbar{display:none;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--line);
+  background:var(--card);position:sticky;top:0;z-index:4}
+.tb-logo{width:26px;height:26px;flex:none}
+.tb-t{font-family:var(--display);font-weight:700;font-size:14.5px}
 .src-txt{min-width:0;flex:1;display:block}
 .src-n{display:block;font-size:14px;font-weight:700;line-height:1.25}
 .src-c{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;
@@ -175,24 +186,33 @@ button{cursor:pointer}
   .shell:not(.nav-closed) .veil{display:block;position:fixed;inset:0;z-index:8;background:rgba(42,26,35,.42)}
 }
 @media (max-width:700px){
-  .hero{padding:14px 15px 15px}
+  .topbar{display:flex}
+  .hero .menu{display:none}
+  .panel{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .feed{overflow:visible;flex:none;padding:14px 14px 4px}
+  .hero{padding:14px 15px 16px}
   .hero h1{font-size:30px;margin-bottom:5px}
   .hero .lede{font-size:13px}
   .kpis{margin-top:15px;gap:12px 14px}
   .kpi .v{font-size:21px}
   .kpi .k-top{font-size:12px}
   .kpi .c{font-size:11px}
-  .bubble{max-width:100%;padding:12px 14px;font-size:14px}
+  .bubble{max-width:100%;padding:12px 14px;font-size:14.5px}
   .turn{gap:9px}
   .ava{width:32px;height:32px;border-radius:11px}
   .ava img{width:21px;height:21px}
-  .go{padding:0 15px;height:46px;font-size:14px}
-  .composer textarea{min-height:46px;padding:11px 13px}
+  .chips{padding:2px 14px 12px}
   .chips button{padding:8px 13px;font-size:13px}
+  .feed{padding-bottom:10px}
+  .composer{position:sticky;bottom:0;z-index:3;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .composer textarea{min-height:46px;padding:11px 13px;font-size:16px}
+  .card input{font-size:16px}
+  .go{padding:0 15px;height:46px;font-size:14px}
 }
 @media (max-width:380px){
   .kpis{grid-template-columns:1fr 1fr;gap:10px}
   .hero h1{font-size:26px}
+  .hero .lede{font-size:12.5px}
   .go{padding:0 12px}
   .chips{gap:7px}
 }
@@ -274,13 +294,18 @@ button{cursor:pointer}
 
       <div class="group"><h2>Sources à venir</h2></div>
       <button class="src soon" type="button" disabled>
-        <span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h13l3 5h2v7h-3a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0zm13 2v3h3.2L17.6 8z"/></svg></span>
-        <span class="src-txt"><span class="src-n">Applications de livraison</span><span class="src-c">Uber Eats, Deliveroo</span></span>
+        <span class="src-ico tile ue" aria-hidden="true">UE</span>
+        <span class="src-txt"><span class="src-n">Uber Eats</span><span class="src-c">avis de livraison</span></span>
         <span class="soon-pill">Bientôt</span>
       </button>
       <button class="src soon" type="button" disabled>
-        <span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span>
-        <span class="src-txt"><span class="src-n">Questionnaires clients</span><span class="src-c">envoyés après commande</span></span>
+        <span class="src-ico tile dl" aria-hidden="true">D</span>
+        <span class="src-txt"><span class="src-n">Deliveroo</span><span class="src-c">avis de livraison</span></span>
+        <span class="soon-pill">Bientôt</span>
+      </button>
+      <button class="src soon" type="button" disabled>
+        <span class="src-ico"><img src="logo.svg" alt=""></span>
+        <span class="src-txt"><span class="src-n">Application Crousty One</span><span class="src-c">avis laissés dans l'app</span></span>
         <span class="soon-pill">Bientôt</span>
       </button>
     </div>
@@ -292,6 +317,14 @@ button{cursor:pointer}
   </aside>
 
   <main class="panel">
+    <div class="topbar">
+      <button class="menu" id="menu2" type="button" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+      <img src="logo.svg" alt="" class="tb-logo">
+      <span class="tb-t">Assistant avis</span>
+    </div>
+
     <header class="hero">
       <div style="display:flex;align-items:flex-start;gap:12px">
         <button class="menu" id="menu" type="button" aria-label="Ouvrir le menu">
@@ -387,7 +420,11 @@ function md(text){
 }
 
 const hhmm = () => new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-const scroll = () => { feed.scrollTop = feed.scrollHeight; };
+const panel = document.querySelector(".panel");
+function scroll(){
+  if(feed.scrollHeight > feed.clientHeight + 4) feed.scrollTop = feed.scrollHeight;
+  if(panel.scrollHeight > panel.clientHeight + 4) panel.scrollTop = panel.scrollHeight;
+}
 
 function add(role, text, isErr){
   const turn = document.createElement("div");
@@ -515,7 +552,7 @@ function nav(open){
   shell.classList.toggle("nav-closed", !open);
   document.body.style.overflow = open && window.matchMedia("(max-width:980px)").matches ? "hidden" : "";
 }
-$("menu").addEventListener("click", () => nav(shell.classList.contains("nav-closed")));
+for(const b of [$("menu"), $("menu2")]){ b.addEventListener("click", () => nav(shell.classList.contains("nav-closed"))); }
 $("veil").addEventListener("click", () => nav(false));
 $("nav-home").addEventListener("click", () => nav(false));
 $("src-google").addEventListener("click", () => {
